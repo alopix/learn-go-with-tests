@@ -1,0 +1,23 @@
+name: Build EPUB
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build books
+        run: ./build.books.sh
+
+      - name: Upload EPUB
+        uses: actions/upload-artifact@v4
+        with:
+          name: learn-go-with-tests-epub
+          path: ./learn-go-with-tests.epub
+          if-no-files-found: error
