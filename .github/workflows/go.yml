@@ -33,25 +33,9 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ github.token }}
 
-    - name: Attach generated epub upon release publish
-      if: github.event_name == 'release' && github.event.action == 'published'
+    - name: Upload EPUB
+      uses: actions/upload-artifact@v4
       with:
-        upload_url: ${{ steps.get_release.outputs.upload_url }}
-        asset_path: ./learn-go-with-tests.epub
-        asset_name: learn-go-with-tests.epub
-        asset_content_type: application/epub+zip
-      uses: actions/upload-release-asset@v1.0.2
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-
-    - name: Attach generated PDF upon release publish
-      if: github.event_name == 'release' && github.event.action == 'published'
-      with:
-        upload_url: ${{ steps.get_release.outputs.upload_url }}
-        asset_path: ./learn-go-with-tests.pdf
-        asset_name: learn-go-with-tests.pdf
-        asset_content_type: application/pdf
-      uses: actions/upload-release-asset@v1.0.2
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
-
+        name: learn-go-with-tests-epub
+        path: ./learn-go-with-tests.epub
+        if-no-files-found: error
