@@ -1,6 +1,7 @@
 name: Go
 
 on:
+  workflow_dispatch:
   push:
     branches: [ main ]
   pull_request:
@@ -13,10 +14,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
 
     - name: Set up Go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@v7
       with:
         go-version: 1.25
 
@@ -25,13 +26,6 @@ jobs:
 
     - name: Build books
       run: ./build.books.sh
-
-    - name: Get release
-      id: get_release
-      if: github.event_name == 'release' && github.event.action == 'published'
-      uses: bruceadams/get-release@v1.3.2
-      env:
-        GITHUB_TOKEN: ${{ github.token }}
 
     - name: Upload EPUB
       uses: actions/upload-artifact@v4
