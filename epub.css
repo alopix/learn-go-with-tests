@@ -1,0 +1,13 @@
+pre {
+  border: 1px solid #555;
+  padding: 0.6em;
+  margin: 0.8em 0;
+  background-color: #f2f2f2;
+  color: #111;
+}
+
+pre code {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
